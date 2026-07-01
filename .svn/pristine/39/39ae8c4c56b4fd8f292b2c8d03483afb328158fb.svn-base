@@ -1,0 +1,58 @@
+DROP TRIGGER SGAS.BE_AU;
+
+CREATE OR REPLACE TRIGGER SGAS.BE_AU
+after  update of TITLE, INITIALS, FORENAMES, SURNAME, HOUSE_NO_NAME, ADDR_L1, ADDR_L2,
+                 ADDR_L3, ADDR_L4, POST_CODE, TELE_NO
+        ON SGAS.BENEFACTOR for each row
+declare
+    P_BEN_ID          BENEFACTOR.BEN_ID%TYPE := :OLD.BEN_ID;
+    P_TITLE           BENEFACTOR.TITLE%TYPE;
+    P_INITIALS        BENEFACTOR.INITIALS%TYPE;
+    P_FORENAMES       BENEFACTOR.FORENAMES%TYPE;
+    P_SURNAME         BENEFACTOR.SURNAME%TYPE;
+    P_HOUSE_NO_NAME   BENEFACTOR.HOUSE_NO_NAME%TYPE;
+    P_ADDR_L1         BENEFACTOR.ADDR_L1%TYPE;
+    P_ADDR_L2         BENEFACTOR.ADDR_L2%TYPE;
+    P_ADDR_L3         BENEFACTOR.ADDR_L3%TYPE;
+    P_ADDR_L4         BENEFACTOR.ADDR_L4%TYPE;
+    P_POST_CODE       BENEFACTOR.POST_CODE%TYPE;
+    P_TELE_NO         BENEFACTOR.TELE_NO%TYPE;
+    P_ACTION          BENEFACTOR_AUD.ACTION%TYPE         := NULL;
+    UPDATE_GRASS      VARCHAR2(1):= 'N';
+        
+begin
+    if updating then
+            P_ACTION      := 'U';
+         IF (NVL(:OLD.TITLE,' ')  <> NVL(:NEW.TITLE,' ')) THEN
+            UPDATE_GRASS := 'Y';
+        ELSIF (NVL(:OLD.INITIALS,' ') <> NVL(:NEW.INITIALS,' ')) THEN
+            UPDATE_GRASS := 'Y'; 
+        ELSIF (NVL(:OLD.FORENAMES,' ') <> NVL(:NEW.FORENAMES,' ')) THEN
+            UPDATE_GRASS := 'Y';   
+        ELSIF (NVL(:OLD.SURNAME,' ') <> NVL(:NEW.SURNAME,' ')) THEN
+            UPDATE_GRASS := 'Y';
+        ELSIF (NVL(:OLD.HOUSE_NO_NAME,' ') <> NVL(:NEW.HOUSE_NO_NAME,' ')) THEN
+            UPDATE_GRASS := 'Y';
+        ELSIF (NVL(:OLD.ADDR_L1,' ') <> NVL(:NEW.ADDR_L1,' ')) THEN
+            UPDATE_GRASS := 'Y';
+        ELSIF (NVL(:OLD.ADDR_L2,' ') <> NVL(:NEW.ADDR_L2,' ')) THEN
+            UPDATE_GRASS := 'Y';
+        ELSIF (NVL(:OLD.ADDR_L3,' ') <> NVL(:NEW.ADDR_L3,' ')) THEN
+            UPDATE_GRASS := 'Y';
+        ELSIF (NVL(:OLD.ADDR_L4,' ') <> NVL(:NEW.ADDR_L4,' ')) THEN
+            UPDATE_GRASS := 'Y';
+        ELSIF (NVL(:OLD.POST_CODE,' ') <> NVL(:NEW.POST_CODE,' ')) THEN
+            UPDATE_GRASS := 'Y';
+        ELSIF (NVL(:OLD.TELE_NO,' ') <> NVL(:NEW.TELE_NO,' ')) THEN
+            UPDATE_GRASS := 'Y';
+        END IF;
+         IF UPDATE_GRASS = 'Y' THEN
+            PK_STEPS_TO_GRASS.UPDATE_BEN_IN_GRASS(:OLD.BEN_ID, :NEW.TITLE, :NEW.INITIALS, :NEW.FORENAMES,
+                :NEW.SURNAME, :NEW.HOUSE_NO_NAME, :NEW.ADDR_L1, :NEW.ADDR_L2, :NEW.ADDR_L3,
+                :NEW.ADDR_L4, :NEW.POST_CODE, :NEW.TELE_NO);
+         END IF; 
+            END IF;
+
+    
+end BE_AU;
+/

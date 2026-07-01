@@ -1,0 +1,20 @@
+DROP INDEX SGAS.S1_AW;
+
+CREATE INDEX SGAS.S1_AW ON SGAS.AWARD
+(STUD_CRSE_YEAR_ID)
+LOGGING
+TABLESPACE STEPS_INDEX
+PCTFREE    10
+INITRANS   2
+MAXTRANS   255
+STORAGE    (
+            INITIAL          576K
+            NEXT             1M
+            MINEXTENTS       1
+            MAXEXTENTS       UNLIMITED
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+            FLASH_CACHE      DEFAULT
+            CELL_FLASH_CACHE DEFAULT
+           )
+NOPARALLEL;

@@ -1,0 +1,2 @@
+--  There is no statement for index SGAS.SYS_C008453.
+--  The object is created when the parent object is created.

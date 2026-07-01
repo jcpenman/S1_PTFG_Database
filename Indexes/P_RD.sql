@@ -1,0 +1,20 @@
+DROP INDEX SGAS.P_RD;
+
+CREATE UNIQUE INDEX SGAS.P_RD ON SGAS.REFERENCE_DATA
+(ID)
+LOGGING
+TABLESPACE STEPS_INDEX
+PCTFREE    10
+INITRANS   2
+MAXTRANS   255
+STORAGE    (
+            INITIAL          128K
+            NEXT             1M
+            MINEXTENTS       1
+            MAXEXTENTS       UNLIMITED
+            PCTINCREASE      0
+            BUFFER_POOL      DEFAULT
+            FLASH_CACHE      DEFAULT
+            CELL_FLASH_CACHE DEFAULT
+           )
+NOPARALLEL;

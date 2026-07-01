@@ -1,0 +1,16 @@
+DROP TRIGGER SGAS.TRIG_JA_STUD_TYPE_SEQ;
+
+CREATE OR REPLACE TRIGGER SGAS.TRIG_JA_STUD_TYPE_SEQ
+   BEFORE INSERT
+   ON sgas.JA_STUD_TYPE
+   FOR EACH ROW
+BEGIN
+   SELECT JA_STUD_TYPE_id_seq.NEXTVAL
+     INTO :NEW.JA_STUD_TYPE_id
+     FROM DUAL;
+END;                                                                       
+
+--
+-- INSERT DATA
+--
+/

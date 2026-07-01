@@ -1,0 +1,16 @@
+DROP TRIGGER SGAS.TRIG_STUD_RATE_SEQ;
+
+CREATE OR REPLACE TRIGGER SGAS.TRIG_STUD_RATE_SEQ
+   BEFORE INSERT
+   ON SGAS.STUD_RATE
+   FOR EACH ROW
+BEGIN
+   SELECT STUD_RATE_id_seq.NEXTVAL
+     INTO :NEW.STUD_RATE_id
+     FROM DUAL;
+END;                                                            
+
+--
+-- INSERT DATA
+--
+/
